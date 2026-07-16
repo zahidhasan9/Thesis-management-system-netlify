@@ -276,16 +276,9 @@ export default function Login() {
 
       try {
         const response = await axios.get("/health", {
-          timeout: 15000,
-
-          // Prevent browser or hosting cache from returning an old response
+          timeout: 30000,
           params: {
             timestamp: Date.now(),
-          },
-
-          headers: {
-            "Cache-Control": "no-cache",
-            Pragma: "no-cache",
           },
         });
 
